@@ -84,11 +84,13 @@ async def calculate_total_revenue(property_id: str, tenant_id: str) -> Dict[str,
                 row = result.fetchone()
                 
                 if row:
+                    # FIX: Keep as Decimal and convert to string for JSON serialization
+                    # This preserves exact precision for financial data
                     total_revenue = Decimal(str(row.total_revenue))
                     return {
                         "property_id": property_id,
                         "tenant_id": tenant_id,
-                        "total": str(total_revenue),
+                        "total": str(total_revenue),  # String format preserves precision
                         "currency": "USD", 
                         "count": row.reservation_count
                     }
